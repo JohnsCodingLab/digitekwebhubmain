@@ -63,7 +63,7 @@ export function TiltCard({ children, className, maxTilt = 10, glare = true, as: 
             }}
             className={cn("group relative", className)}
         >
-            {Tag !== "div" ? <Tag>{children}</Tag> : children}
+            {Tag !== "div" ? React.createElement(Tag, null, children) : children}
             {glare && <Glare x={glareX} y={glareY} />}
         </motion.div>
     );

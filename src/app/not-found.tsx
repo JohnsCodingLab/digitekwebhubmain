@@ -8,8 +8,8 @@ export default function NotFound() {
             style={{ paddingTop: "var(--navbar-height)" }}
         >
             <span className="text-eyebrow mb-4 block">404</span>
-            <h1 className="text-h1 text-white mb-4">Page Not Found</h1>
-            <p className="text-body text-white/60 max-w-md mb-8">
+            <h1 className="text-h1 text-[var(--color-text-primary)] mb-4">Page Not Found</h1>
+            <p className="text-body text-[var(--color-text-secondary)] max-w-md mb-8">
                 The page you&apos;re looking for doesn&apos;t exist or has moved.
             </p>
             <div className="flex gap-4">

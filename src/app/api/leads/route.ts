@@ -7,8 +7,6 @@
  *
  * Required env var:
  *   N8N_WEBHOOK_URL=<your n8n webhook URL>
- * (Same pattern as the Network site — point both at the same n8n
- * instance with different workflows if you want one inbox.)
  */
 
 import { NextRequest, NextResponse } from "next/server";

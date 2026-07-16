@@ -14,7 +14,7 @@ export default function About() {
             <Container>
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
                     <ScrollReveal mode="scrub" direction="flip">
-                        <div className="relative aspect-[4/3] rounded-[var(--radius-xl)] overflow-hidden border border-[var(--color-border)] shadow-2xl">
+                        <div className="relative aspect-4/3 rounded-xl overflow-hidden border border-(--color-border) shadow-2xl">
                             <Image
                                 src="/update2.png"
                                 alt="Digitek Hub team at work"
@@ -22,7 +22,7 @@ export default function About() {
                                 className="object-cover"
                                 sizes="(max-width: 1024px) 100vw, 50vw"
                             />
-                            <div className="absolute inset-0 bg-gradient-to-tr from-white/10 to-transparent mix-blend-overlay pointer-events-none" />
+                            <div className="absolute inset-0 bg-linear-to-tr from-white/10 to-transparent mix-blend-overlay pointer-events-none" />
                         </div>
                     </ScrollReveal>
 
@@ -30,10 +30,10 @@ export default function About() {
                         <span className="text-eyebrow mb-3 block">
                             Who We Are
                         </span>
-                        <h2 className="text-h2 text-[var(--color-text-primary)] mb-5">
+                        <h2 className="text-h2 text-(--color-text-primary) mb-5">
                             Technology That Solves Business Problems
                         </h2>
-                        <div className="text-body text-[var(--color-text-secondary)] mb-8 leading-relaxed flex flex-col gap-4">
+                        <div className="text-body text-(--color-text-secondary) mb-8 leading-relaxed flex flex-col gap-4">
                             <p>
                                 At Digitekhub, we believe technology should do
                                 more than look impressive—it should increase
@@ -58,7 +58,7 @@ export default function About() {
                         </div>
                         <Link
                             href="/about"
-                            className="group inline-flex items-center gap-2 text-[var(--color-brand)] font-semibold text-sm"
+                            className="group inline-flex items-center gap-2 text-(--color-brand) font-semibold text-sm"
                         >
                             More About Us
                             <HiArrowRight

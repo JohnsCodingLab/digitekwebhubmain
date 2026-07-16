@@ -10,18 +10,24 @@ export default function BookingCta() {
         <Section variant="brand" size="sm">
             <Container size="md">
                 <ScrollReveal direction="none">
-                    <div className="flex flex-col items-center text-center gap-6">
-                        <h2 className="text-h3 text-white max-w-xl">
-                            Let&apos;s Build Your Digital Advantage
+                    <div className="flex flex-col items-center text-center gap-5">
+                        <h2 className="text-h2 text-white max-w-2xl">
+                            Ready to Transform Your Business?
                         </h2>
+                        <p className="text-body text-white/75 max-w-xl">
+                            Technology should help your business grow — not slow it down.
+                            Whether you need custom software, AI automation, Microsoft
+                            Dynamics 365, cloud solutions, or digital marketing, our team is
+                            ready to help you achieve measurable results.
+                        </p>
                         <Link
                             href={SITE_CONFIG.bookingUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="btn-sweep bg-white text-black px-7 py-3.5 rounded-[var(--radius-md)] text-sm font-semibold inline-flex items-center gap-2.5"
+                            className="btn-sweep bg-white text-black px-7 py-3.5 rounded-[var(--radius-md)] text-sm font-semibold inline-flex items-center gap-2.5 mt-2"
                         >
                             <FaPhone size={14} />
-                            Schedule Your Free Strategy Call
+                            Book Your Free Strategy Session Today
                         </Link>
                     </div>
                 </ScrollReveal>

@@ -46,11 +46,11 @@ export default function ContactPage() {
                         <div className="lg:col-span-2 flex flex-col gap-8">
                             <ScrollReveal direction="left">
                                 <span className="text-eyebrow mb-3 block">Contact Us</span>
-                                <h1 className="text-h1 text-white mb-4">Let&apos;s Talk</h1>
-                                <p className="text-body text-white/60 leading-relaxed">
+                                <h1 className="text-h1 text-[var(--color-text-primary)] mb-4">Let&apos;s Talk</h1>
+                                <p className="text-body text-[var(--color-text-secondary)] leading-relaxed">
                                     Whether you need custom software, a cloud migration, a CRM
-                                    rollout, or a brand refresh — tell us about it and a strategist
-                                    will get back to you within one business day.
+                                    rollout, AI automation, or a brand refresh — tell us about it
+                                    and a strategist will get back to you within one business day.
                                 </p>
                             </ScrollReveal>
 
@@ -62,14 +62,18 @@ export default function ContactPage() {
                                             href={channel.href}
                                             target={channel.href.startsWith("http") ? "_blank" : undefined}
                                             rel={channel.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                                            className="flex items-center gap-4 p-4 rounded-[var(--radius-lg)] border border-white/10 bg-white/[0.03] hover:border-[var(--color-brand)]/40 transition-colors"
+                                            className="flex items-center gap-4 p-4 rounded-[var(--radius-lg)] border hover:border-[var(--color-brand)]/40 transition-colors"
+                                            style={{
+                                                borderColor: "var(--color-border)",
+                                                background: "color-mix(in srgb, var(--color-text-primary) 3%, transparent)",
+                                            }}
                                         >
                                             <span className={`w-10 h-10 rounded-[var(--radius-md)] flex items-center justify-center shrink-0 ${channel.color}`}>
                                                 {channel.icon}
                                             </span>
                                             <div>
-                                                <p className="text-caption text-white/40">{channel.title}</p>
-                                                <p className="text-body-sm font-semibold text-white">{channel.value}</p>
+                                                <p className="text-caption text-[var(--color-text-tertiary)]">{channel.title}</p>
+                                                <p className="text-body-sm font-semibold text-[var(--color-text-primary)]">{channel.value}</p>
                                             </div>
                                         </a>
                                     ))}
@@ -77,14 +81,14 @@ export default function ContactPage() {
                             </ScrollReveal>
 
                             <ScrollReveal direction="left" delay={0.2}>
-                                <p className="text-body-sm text-white/40 leading-relaxed border-t border-white/10 pt-6">
+                                <p className="text-body-sm text-[var(--color-text-tertiary)] leading-relaxed border-t border-[var(--color-border)] pt-6">
                                     {CONTACT_INFO.address}
                                 </p>
                             </ScrollReveal>
                         </div>
 
                         <ScrollReveal direction="right" className="lg:col-span-3">
-                            <div className="rounded-[var(--radius-2xl)] border border-white/10 bg-[var(--color-bg-card)] overflow-hidden">
+                            <div className="rounded-[var(--radius-2xl)] border border-[var(--color-border)] bg-[var(--color-bg-card)] overflow-hidden">
                                 <LeadForm
                                     source="contact-form"
                                     title="Tell us about your project"

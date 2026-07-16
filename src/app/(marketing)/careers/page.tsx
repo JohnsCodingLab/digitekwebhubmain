@@ -34,8 +34,8 @@ export default function CareersPage() {
                 <Container size="md">
                     <ScrollReveal>
                         <span className="text-eyebrow mb-3 block">Careers at Digitek Hub</span>
-                        <h1 className="text-h1 text-white mb-5">Work With Us</h1>
-                        <p className="text-body-lg text-white/60 max-w-xl">
+                        <h1 className="text-h1 text-[var(--color-text-primary)] mb-5">Work With Us</h1>
+                        <p className="text-body text-[var(--color-text-secondary)] max-w-xl">
                             Explore remote-friendly, flexible opportunities and join our mission to
                             make work life simpler, more pleasant, and more productive.
                         </p>
@@ -61,15 +61,15 @@ export default function CareersPage() {
                 <Container size="md">
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
                         <ScrollReveal direction="left">
-                            <h2 className="text-h2 text-white mb-4">Our Core Values</h2>
-                            <p className="text-body text-white/60 leading-relaxed mb-8">
+                            <h2 className="text-h2 text-[var(--color-text-primary)] mb-4">Our Core Values</h2>
+                            <p className="text-body text-[var(--color-text-secondary)] leading-relaxed mb-8">
                                 These are some of the values we live by as a company. We&apos;re
                                 building products we believe in, knowing there is real value in
                                 helping people bring more of themselves to their work.
                             </p>
                             <div className="grid grid-cols-2 gap-4">
                                 {VALUES.map((v) => (
-                                    <div key={v.label} className="flex items-center gap-3 text-white/80">
+                                    <div key={v.label} className="flex items-center gap-3 text-[var(--color-text-primary)]/80">
                                         <v.icon className="text-[var(--color-brand)]" size={18} aria-hidden="true" />
                                         <span className="text-body-sm font-medium">{v.label}</span>
                                     </div>
@@ -77,10 +77,16 @@ export default function CareersPage() {
                             </div>
                         </ScrollReveal>
                         <ScrollReveal direction="right">
-                            <div className="rounded-[var(--radius-xl)] border border-white/10 bg-white/[0.03] p-8">
-                                <h3 className="text-h4 text-white mb-3">Open Roles</h3>
+                            <div
+                                className="rounded-[var(--radius-xl)] border p-8"
+                                style={{
+                                    borderColor: "var(--color-border)",
+                                    background: "color-mix(in srgb, var(--color-text-primary) 3%, transparent)",
+                                }}
+                            >
+                                <h3 className="text-h4 text-[var(--color-text-primary)] mb-3">Open Roles</h3>
                                 {openRoles.length === 0 ? (
-                                    <p className="text-body-sm text-white/50 mb-6">
+                                    <p className="text-body-sm text-[var(--color-text-tertiary)] mb-6">
                                         No open positions right now — but we&apos;re always glad to
                                         hear from great people. Send us your CV and we&apos;ll reach
                                         out when something opens up.
@@ -88,9 +94,9 @@ export default function CareersPage() {
                                 ) : (
                                     <ul className="flex flex-col gap-3 mb-6">
                                         {openRoles.map((job) => (
-                                            <li key={job.id} className="text-body-sm text-white/80 border-b border-white/10 pb-3 last:border-none">
+                                            <li key={job.id} className="text-body-sm text-[var(--color-text-primary)]/80 border-b border-[var(--color-border)] pb-3 last:border-none">
                                                 <p className="font-semibold">{job.title}</p>
-                                                <p className="text-white/40 text-caption">
+                                                <p className="text-[var(--color-text-tertiary)] text-caption">
                                                     {job.department} · {job.location} · {job.type}
                                                 </p>
                                             </li>

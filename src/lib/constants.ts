@@ -4,9 +4,9 @@
 
 export const SITE_CONFIG = {
     name: "Digitek Hub",
-    tagline: "Digital Solutions & Business Growth Partner",
+    tagline: "Digital Transformation Partner",
     description:
-        "Digitek Hub is a full-stack software development and digital transformation company helping startups, SMEs, and enterprises build scalable applications — software development, Microsoft Dynamics 365, cloud, branding, and digital strategy.",
+        "Digitek Hub is a digital transformation partner helping African businesses use technology to increase revenue, automate operations, and scale faster — through custom software, Microsoft Dynamics 365, AI automation, cloud infrastructure, and digital marketing.",
     baseUrl: "https://www.digitekhub.io",
     networkSiteUrl: "https://network.digitekhub.io",
     blogUrl: "https://www.blog.digitekhub.io/",
@@ -45,6 +45,7 @@ export type NavLink = { label: string; href: string; external?: boolean };
 export const NAV_LINKS: NavLink[] = [
     { label: "About", href: "/about" },
     { label: "Solutions", href: "/solutions" },
+    { label: "Gallery", href: "/gallery" },
     { label: "Careers", href: "/careers" },
     { label: "Blog", href: SITE_CONFIG.blogUrl, external: true },
     {
@@ -57,13 +58,18 @@ export const NAV_LINKS: NavLink[] = [
 // ─────────────────────────────────────────────
 // SOLUTIONS — single source of truth. Drives the
 // homepage grid, the /solutions index, and the
-// dynamic /solutions/[slug] template, replacing
-// six near-duplicate page.tsx + CSS file pairs.
+// dynamic /solutions/[slug] template.
+//
+// Updated per the "Digital Transformation Partner"
+// repositioning brief: outcome-first copy, and
+// "Customer Support" swapped for "AI & Business
+// Automation" to match the six services called out
+// in the new homepage copy deck.
 // ─────────────────────────────────────────────
 
 export type SolutionDetail = {
     title: string;
-    icon: "code" | "cloud" | "microsoft" | "palette" | "bullhorn" | "headset";
+    icon: "code" | "cloud" | "microsoft" | "palette" | "bullhorn" | "headset" | "ai";
     slug: string;
     summary: string;
     intro: string;
@@ -76,7 +82,7 @@ export const SOLUTIONS: SolutionDetail[] = [
         icon: "code",
         slug: "custom-software-development",
         summary:
-            "Build secure, scalable web and mobile applications tailored to your business needs.",
+            "Build web and mobile applications tailored specifically to your business processes — not generic software that forces you to change how you work.",
         intro: "We build modern software solutions tailored to your business goals and infrastructure. Our team of experienced developers crafts user-friendly applications and connects your entire digital ecosystem through seamless system integration.",
         sections: [
             {
@@ -98,37 +104,11 @@ export const SOLUTIONS: SolutionDetail[] = [
         ],
     },
     {
-        title: "Cloud Infrastructure & Migration",
-        icon: "cloud",
-        slug: "cloud",
-        summary:
-            "Confident cloud migration with secure, scalable solutions on AWS, Azure & Google Cloud.",
-        intro: "Modern businesses run in the cloud. We help you move your infrastructure, apps, and data to the cloud — safely and strategically — while enabling long-term agility and cost savings.",
-        sections: [
-            {
-                title: "Cloud Migration & Hybrid Architecture",
-                body: "We assess your current environment, plan your migration roadmap, and execute seamless transitions to public, private, or hybrid cloud setups — without downtime or data loss.",
-            },
-            {
-                title: "Infrastructure as a Service (IaaS)",
-                body: "We build and manage cloud infrastructure tailored to your needs, providing reliable, on-demand compute, storage, and networking resources.",
-            },
-            {
-                title: "DevOps Automation & CI/CD Pipelines",
-                body: "We implement DevOps best practices — automating deployment, testing, and infrastructure management with CI/CD pipelines to speed up development and reduce risk.",
-            },
-            {
-                title: "Cost Optimization & Ongoing Management",
-                body: "We monitor your cloud usage and optimize for performance and budget, identifying savings and managing backups and security proactively.",
-            },
-        ],
-    },
-    {
-        title: "Microsoft Dynamics 365 CRM",
+        title: "Microsoft Dynamics 365",
         icon: "microsoft",
         slug: "microsoft-dynamics",
         summary:
-            "Automate and simplify your customer journey with CRM and ERP systems powered by Microsoft Dynamics 365.",
+            "Manage your customers, sales, finance, and operations from one intelligent platform designed to help your business scale efficiently.",
         intro: "Connect your teams, streamline operations, and improve decision-making with Microsoft Dynamics 365 — an intelligent business application suite that grows with you.",
         sections: [
             {
@@ -150,37 +130,63 @@ export const SOLUTIONS: SolutionDetail[] = [
         ],
     },
     {
-        title: "Brand Strategy & Visual Identity",
-        icon: "palette",
-        slug: "brand-strategy",
+        title: "AI & Business Automation",
+        icon: "ai",
+        slug: "ai-business-automation",
         summary:
-            "Craft a strong, consistent brand that reflects your mission and engages your audience.",
-        intro: "We help you tell your story in a way that resonates. Whether you're starting fresh or rebranding for a new phase of growth, our branding solutions create a clear, memorable identity.",
+            "Automate repetitive tasks, customer support, internal workflows, reporting, and lead management using AI-powered solutions that save time and reduce costs.",
+        intro: "We help you put AI to work inside the business — not as a buzzword, but as a practical way to cut manual effort, respond to customers faster, and give your team their time back.",
         sections: [
             {
-                title: "Logo & Visual Identity Design",
-                body: "We create a compelling logo and cohesive visual identity — colors, typography, icons, and imagery — that reflects your brand's essence and stands out in your industry.",
+                title: "AI Customer Support & Chat Automation",
+                body: "We build AI-powered chat and support flows that answer common questions instantly, qualify leads, and route complex issues to your team — 24/7.",
             },
             {
-                title: "Messaging, Tone of Voice & Brand Story",
-                body: "We define the language your brand uses to speak to your audience — taglines to mission statements — consistent, authentic, and aligned with your values.",
+                title: "Workflow & Reporting Automation",
+                body: "We identify the repetitive, manual steps eating up your team's week — data entry, approvals, status reports — and automate them end-to-end.",
             },
             {
-                title: "Brand Guidelines & Rollout Strategy",
-                body: "We document your brand rules and provide a roadmap for rolling it out across digital and print channels, ensuring consistency at every touchpoint.",
+                title: "AI-Assisted Lead Management",
+                body: "We connect your forms, inbox, and CRM with automation that scores, routes, and follows up with leads so none fall through the cracks.",
             },
             {
-                title: "Rebranding & Visual Refresh Services",
-                body: "If your brand has evolved, we help reposition and revitalize it — modernizing your look while preserving your equity and values.",
+                title: "Custom AI Integrations",
+                body: "From internal copilots to document processing, we integrate AI models into your existing tools rather than asking you to adopt a new one.",
             },
         ],
     },
     {
-        title: "Digital & Social Media Strategy",
-        icon: "bullhorn",
-        slug: "digital-strategy",
+        title: "Cloud Solutions",
+        icon: "cloud",
+        slug: "cloud",
         summary:
-            "Attract and convert with SEO, content, and paid media strategies tailored to your audience.",
+            "Move your business to secure, scalable cloud infrastructure that improves performance, protects your data, and supports business growth.",
+        intro: "Modern businesses run in the cloud. We help you move your infrastructure, apps, and data to the cloud — safely and strategically — while enabling long-term agility and cost savings.",
+        sections: [
+            {
+                title: "Cloud Migration & Hybrid Architecture",
+                body: "We assess your current environment, plan your migration roadmap, and execute seamless transitions to public, private, or hybrid cloud setups — without downtime or data loss.",
+            },
+            {
+                title: "Infrastructure as a Service (IaaS)",
+                body: "We build and manage cloud infrastructure tailored to your needs, providing reliable, on-demand compute, storage, and networking resources.",
+            },
+            {
+                title: "DevOps Automation & CI/CD Pipelines",
+                body: "We implement DevOps best practices — automating deployment, testing, and infrastructure management with CI/CD pipelines to speed up development and reduce risk.",
+            },
+            {
+                title: "Cost Optimization & Ongoing Management",
+                body: "We monitor your cloud usage and optimize for performance and budget, identifying savings and managing backups and security proactively.",
+            },
+        ],
+    },
+    {
+        title: "Digital Marketing & SEO",
+        icon: "bullhorn",
+        slug: "digital-marketing-seo",
+        summary:
+            "Generate qualified leads through SEO, paid advertising, content marketing, and digital campaigns designed to increase visibility and sales.",
         intro: "We craft performance-driven strategies that increase visibility, engagement, and conversion across digital platforms.",
         sections: [
             {
@@ -202,28 +208,28 @@ export const SOLUTIONS: SolutionDetail[] = [
         ],
     },
     {
-        title: "Customer Support",
-        icon: "headset",
-        slug: "customer-support",
+        title: "Branding & UI/UX Design",
+        icon: "palette",
+        slug: "branding-ui-ux-design",
         summary:
-            "Deliver fast, reliable, and personalized customer service with multi-channel support systems.",
-        intro: "We help you build world-class support operations that keep your customers happy, loyal, and coming back.",
+            "Create memorable brands and digital experiences that build trust, improve engagement, and convert visitors into loyal customers.",
+        intro: "We help you tell your story in a way that resonates. Whether you're starting fresh or rebranding for a new phase of growth, our branding and product design work creates a clear, memorable identity.",
         sections: [
             {
-                title: "24/7 Support Operations (Chat, Phone, Email)",
-                body: "Round-the-clock customer service through live chat, email, or phone — customized to your business needs and SLA goals.",
+                title: "Logo & Visual Identity Design",
+                body: "We create a compelling logo and cohesive visual identity — colors, typography, icons, and imagery — that reflects your brand's essence and stands out in your industry.",
             },
             {
-                title: "Helpdesk Setup (Zendesk, Freshdesk, etc.)",
-                body: "We set up and customize helpdesk platforms to manage tickets, track issues, and improve response times with automated workflows.",
+                title: "UI/UX Product Design",
+                body: "We design intuitive, conversion-focused interfaces for web and mobile products, backed by research and usability testing.",
             },
             {
-                title: "Knowledge Base & Self-Service Portals",
-                body: "Comprehensive support content — FAQs, guides, videos — to reduce ticket volume and empower customers to self-serve.",
+                title: "Brand Guidelines & Rollout Strategy",
+                body: "We document your brand rules and provide a roadmap for rolling it out across digital and print channels, ensuring consistency at every touchpoint.",
             },
             {
-                title: "Support Team Training & SOP Development",
-                body: "We help you build and train internal support teams with standardized procedures and tone guides for consistent service delivery.",
+                title: "Rebranding & Visual Refresh Services",
+                body: "If your brand has evolved, we help reposition and revitalize it — modernizing your look while preserving your equity and values.",
             },
         ],
     },
@@ -302,6 +308,12 @@ export const TESTIMONIALS: Testimonial[] = [
     },
 ];
 
+export const TESTIMONIALS_SECTION = {
+    eyebrow: "Testimonials",
+    heading: "Businesses That Trust Digitekhub",
+    body: "Hear from organizations that have transformed their operations and accelerated growth with our digital solutions.",
+} as const;
+
 // ─────────────────────────────────────────────
 // CAREERS
 // ─────────────────────────────────────────────
@@ -352,28 +364,33 @@ export const JOBS: Job[] = [
 
 export const PAGE_METADATA = {
     home: {
-        title: "Digitek Hub | Digital Solutions & Business Growth Partner",
+        title: "Digitek Hub | Digital Transformation Partner",
         description: SITE_CONFIG.description,
     },
     about: {
-        title: "About Digitek Hub | Software & Digital Solutions Company",
+        title: "About Digitek Hub | Digital Transformation Partner",
         description:
-            "Digitek Hub blends technology, creativity, and strategy — software development, Microsoft Dynamics 365, cloud architecture, branding, and customer engagement — to help businesses scale securely.",
+            "Digitek Hub blends technology, creativity, and strategy — software development, Microsoft Dynamics 365, AI automation, cloud architecture, branding, and digital marketing — to help businesses scale securely.",
     },
     solutions: {
         title: "Our Solutions | Digitek Hub",
         description:
-            "Explore Digitek Hub's solutions: custom software, cloud infrastructure, Microsoft Dynamics 365, brand strategy, digital marketing, and customer support.",
+            "Explore Digitek Hub's solutions: custom software, Microsoft Dynamics 365, AI & business automation, cloud infrastructure, digital marketing, and branding & UI/UX design.",
     },
     contact: {
         title: "Contact Digitek Hub | Talk To Our Team",
         description:
-            "Get in touch with Digitek Hub for software development, cloud, CRM, branding, or digital strategy. We usually reply within one business day.",
+            "Get in touch with Digitek Hub for software development, cloud, CRM, AI automation, branding, or digital marketing. We usually reply within one business day.",
     },
     careers: {
         title: "Careers at Digitek Hub | Work With Us",
         description:
             "Explore remote-friendly, flexible opportunities at Digitek Hub and join our mission to make work life simpler and more productive.",
+    },
+    gallery: {
+        title: "Gallery | Digitek Hub",
+        description:
+            "A look inside Digitek Hub — our team, our workspace, and the events and milestones along the way.",
     },
 } as const;
 
@@ -399,35 +416,117 @@ export const WHY_CHOOSE_POINTS: WhyChoosePoint[] = [
 ];
 
 // ─────────────────────────────────────────────
-// PROJECTS — homepage showcase. Swap `imageKey`
-// for a real screenshot in /public when available;
-// until then these render as solid brand-tinted
-// cards (see ProjectsShowcase.tsx), never broken
-// <img> tags.
+// WHY BUSINESSES CHOOSE US — homepage checklist,
+// distinct from the WHY_CHOOSE_POINTS accordion.
+// ─────────────────────────────────────────────
+
+export const WHY_CHOOSE_HOME: string[] = [
+    "Business-first approach — not just technology",
+    "End-to-end digital transformation",
+    "Dedicated support after project delivery",
+    "Scalable solutions built for growth",
+    "Transparent communication",
+    "Experienced team across multiple industries",
+    "Focused on measurable ROI",
+];
+
+// ─────────────────────────────────────────────
+// HOW WE WORK — process section
+// ─────────────────────────────────────────────
+
+export type ProcessStep = { step: string; title: string; body: string };
+
+export const PROCESS_STEPS: ProcessStep[] = [
+    { step: "1", title: "Discover", body: "We understand your business goals, challenges, and opportunities." },
+    { step: "2", title: "Plan", body: "We develop a clear digital strategy tailored to your objectives." },
+    { step: "3", title: "Build", body: "Our experts design, develop, and implement your solution." },
+    { step: "4", title: "Launch", body: "We deploy, test, train your team, and ensure everything works seamlessly." },
+    { step: "5", title: "Grow", body: "We continue optimizing and supporting your business as it scales." },
+];
+
+// ─────────────────────────────────────────────
+// INDUSTRIES
+// ─────────────────────────────────────────────
+
+export const INDUSTRIES: string[] = [
+    "Healthcare",
+    "Education",
+    "Financial Services",
+    "Real Estate",
+    "Hospitality",
+    "Retail",
+    "Manufacturing",
+    "Startups",
+    "Professional Services",
+    "Government",
+    "NGOs",
+    "Telecommunications",
+];
+
+// ─────────────────────────────────────────────
+// PROJECTS — homepage "Real Solutions. Real
+// Business Impact." showcase. Each project is
+// either a "website" project (click opens a
+// modal that links out to the live site) or a
+// "branding" project (click opens a modal with
+// an in-page image gallery).
 // ─────────────────────────────────────────────
 
 export type Project = {
+    id: string;
     name: string;
     category: string;
+    type: "website" | "branding";
     imageKey?: string;
     tint: string; // fallback background when no image is supplied yet
     span?: "wide" | "normal";
+    summary: string;
+    url?: string; // for type: "website"
+    gallery?: string[]; // imageKeys, for type: "branding"
 };
 
 export const PROJECTS: Project[] = [
     {
+        id: "iqhub-website",
         name: "IQ-Hub Website",
         category: "Web Design & Development",
+        type: "website",
         tint: "#3B5B82",
         span: "wide",
+        summary:
+            "A full marketing site and client portal rebuild for IQ-Hub, focused on clear service positioning and a faster path to booking a call.",
+        url: "https://iq-hub.example.com",
     },
-    { name: "IQ-Hub Branding", category: "Brand Identity", tint: "#3B5B82" },
-    { name: "Digitek Branding", category: "Brand Identity", tint: "#7a0004" },
     {
+        id: "iqhub-branding",
+        name: "IQ-Hub Branding",
+        category: "Brand Identity",
+        type: "branding",
+        tint: "#3B5B82",
+        summary:
+            "Logo, color system, and brand guidelines built to give IQ-Hub a consistent look across web, print, and social.",
+        gallery: [],
+    },
+    {
+        id: "digitek-branding",
+        name: "Digitek Branding",
+        category: "Brand Identity",
+        type: "branding",
+        tint: "#7a0004",
+        summary:
+            "Our own visual identity — the red-and-black system, type pairing, and iconography used across every Digitek Hub touchpoint.",
+        gallery: [],
+    },
+    {
+        id: "itopozi-website",
         name: "Itopozi Website",
         category: "Web Design & Development",
+        type: "website",
         tint: "#003657",
         span: "wide",
+        summary:
+            "A clear, engaging site for the Itopozi Pathway Programme, designed to make a complex offering easy to understand and act on.",
+        url: "https://itopozi.example.com",
     },
 ];
 
@@ -436,4 +535,5 @@ export const brandKeywords = [
     "digitek hub software company",
     "digitek hub developers",
     "digitek hub tech solutions",
+    "digital transformation partner africa",
 ];

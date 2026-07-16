@@ -15,9 +15,10 @@ import {
     fadeIn,
     flipUp,
     tiltIn,
+    tileFlipUp,
 } from "@/src/lib/animations";
 
-type RevealDirection = "up" | "left" | "right" | "none" | "flip" | "tilt";
+type RevealDirection = "up" | "left" | "right" | "none" | "flip" | "tilt" | "tile";
 
 interface ScrollRevealProps {
     children: React.ReactNode;
@@ -37,6 +38,15 @@ const directionVariants: Record<RevealDirection, Variants> = {
     none: fadeIn,
     flip: flipUp,
     tilt: tiltIn,
+    tile: tileFlipUp,
+};
+
+// "tile" needs its 3D rotation hinged from the bottom edge, like a
+// physical tile flipping up into place, rather than rotating around
+// its own center like the other directions.
+const originClassByDirection: Partial<Record<RevealDirection, string>> = {
+    tile: "origin-bottom",
+    flip: "origin-bottom",
 };
 
 export function ScrollReveal({
@@ -60,7 +70,7 @@ export function ScrollReveal({
     const rotateX = useTransform(
         scrollYProgress,
         [0, 1],
-        direction === "up" ? [30, 0] : [-30, 0],
+        direction === "up" || direction === "tile" ? [30, 0] : [-30, 0],
     );
     const yScrub = useTransform(scrollYProgress, [0, 1], [100, 0]);
     const opacityScrub = useTransform(scrollYProgress, [0, 1], [0, 1]);
@@ -110,9 +120,12 @@ export function ScrollReveal({
               }
             : variant;
 
+    const originClass = originClassByDirection[direction];
+
     return (
         <motion.div
-            className={className}
+            className={[className, originClass].filter(Boolean).join(" ")}
+            style={{ perspective: direction === "tile" ? 1400 : undefined }}
             variants={finalVariant}
             initial="hidden"
             whileInView="visible"

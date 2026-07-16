@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { FaInstagram, FaLinkedin, FaTiktok } from "react-icons/fa6";
+import { FaInstagram, FaLinkedin, FaTiktok, FaArrowRight } from "react-icons/fa6";
 import { FaCheck, FaSpinner } from "react-icons/fa6";
 import { NAV_LINKS, CONTACT_INFO, SOCIAL_LINKS, SITE_CONFIG } from "@/src/lib/constants";
 import { useLeadForm } from "@/src/lib/leads";
@@ -57,6 +57,27 @@ function NewsletterInline() {
     );
 }
 
+function FooterCta() {
+    return (
+        <div className="border-b border-[var(--color-border)]">
+            <div className="mx-auto max-w-7xl px-6 py-10 flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+                <h2 className="text-h4 text-[var(--color-text-primary)] max-w-xl">
+                    Let&apos;s Build Something That Moves Your Business Forward.
+                </h2>
+                <Link
+                    href={SITE_CONFIG.bookingUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-sweep bg-[var(--color-brand)] text-white px-6 py-3.5 rounded-[var(--radius-md)] text-sm font-semibold inline-flex items-center gap-2.5 shrink-0"
+                >
+                    Talk to Our Experts Today
+                    <FaArrowRight size={13} />
+                </Link>
+            </div>
+        </div>
+    );
+}
+
 export default function Footer() {
     const currentYear = new Date().getFullYear();
 
@@ -67,6 +88,9 @@ export default function Footer() {
                 style={{ background: "linear-gradient(to right, transparent, var(--color-brand) 30%, var(--color-brand) 70%, transparent)" }}
                 aria-hidden="true"
             />
+
+            <FooterCta />
+
             <div className="mx-auto max-w-7xl px-6 py-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12">
                 <div className="flex flex-col gap-5 md:col-span-2 lg:col-span-1">
                     <Link href="/" aria-label="Digitek Hub — home">

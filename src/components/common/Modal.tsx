@@ -56,21 +56,21 @@ export function Modal({ isOpen, onClose, children, labelledBy, maxWidth = "440px
                         aria-hidden="true"
                     />
                     <motion.div
-                        initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 24, scale: 0.96 }}
-                        animate={{ opacity: 1, y: 0, scale: 1 }}
-                        exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 12, scale: 0.97 }}
-                        transition={{ duration: shouldReduceMotion ? 0 : 0.25, ease: [0.22, 1, 0.36, 1] }}
+                        initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 24, scale: 0.96, rotateX: -8 }}
+                        animate={{ opacity: 1, y: 0, scale: 1, rotateX: 0 }}
+                        exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 12, scale: 0.97, rotateX: -4 }}
+                        transition={{ duration: shouldReduceMotion ? 0 : 0.3, ease: [0.22, 1, 0.36, 1] }}
                         role="dialog"
                         aria-modal="true"
                         aria-labelledby={labelledBy}
-                        className="relative z-10 w-full overflow-hidden rounded-[var(--radius-xl)] bg-[var(--color-bg-card)] border border-[var(--color-border)] shadow-[var(--shadow-xl)]"
-                        style={{ maxWidth }}
+                        className="relative z-10 w-full overflow-hidden rounded-[var(--radius-xl)] bg-[var(--color-bg-card)] border border-[var(--color-border)] shadow-[var(--shadow-xl)] max-h-[88vh] overflow-y-auto"
+                        style={{ maxWidth, transformPerspective: 1400 }}
                     >
                         <button
                             ref={closeButtonRef}
                             onClick={onClose}
                             aria-label="Close dialog"
-                            className="absolute top-4 right-4 z-10 p-2 rounded-[var(--radius-sm)] text-[var(--color-text-tertiary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-border)] transition-colors"
+                            className="absolute top-4 right-4 z-10 p-2 rounded-[var(--radius-sm)] text-[var(--color-text-tertiary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-border)] transition-colors bg-[var(--color-bg-card)]/80 backdrop-blur"
                         >
                             <IoClose size={20} />
                         </button>

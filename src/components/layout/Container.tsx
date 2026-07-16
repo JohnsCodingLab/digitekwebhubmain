@@ -24,9 +24,9 @@ export function Container({
     className,
     as: Tag = "div",
 }: ContainerProps) {
-    return (
-        <Tag className={cn("mx-auto w-full container-pad", sizeClasses[size], className)}>
-            {children}
-        </Tag>
+    return React.createElement(
+        Tag,
+        { className: cn("mx-auto w-full container-pad", sizeClasses[size], className) },
+        children,
     );
 }

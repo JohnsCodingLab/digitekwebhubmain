@@ -30,7 +30,7 @@ export default function AboutPage() {
                     <ScrollReveal>
                         <div className="text-center max-w-3xl mx-auto mb-16">
                             <span className="text-eyebrow mb-3 block">About Digitek Hub</span>
-                            <h1 className="text-h1 text-white">
+                            <h1 className="text-h1 text-[var(--color-text-primary)]">
                                 Blending technology, creativity, and strategy into one growth partner.
                             </h1>
                         </div>
@@ -38,20 +38,21 @@ export default function AboutPage() {
 
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-20">
                         <ScrollReveal direction="left">
-                            <div className="relative aspect-[4/3] rounded-[var(--radius-xl)] overflow-hidden border border-white/10">
+                            <div className="relative aspect-[4/3] rounded-[var(--radius-xl)] overflow-hidden border border-[var(--color-border)]">
                                 <Image src="/BrandedOfficeImg.png" alt="Digitek Hub team" fill className="object-cover" sizes="(max-width: 1024px) 100vw, 50vw" />
                             </div>
                         </ScrollReveal>
                         <ScrollReveal direction="right">
-                            <p className="text-body text-white/70 leading-relaxed mb-5">
-                                Digitek Hub is a digital solutions company helping startups,
-                                enterprises, and scaling teams unlock smarter ways to grow. We
-                                specialize in custom software development, Microsoft Dynamics 365
-                                CRM integration, cloud infrastructure setup, brand strategy, and
-                                customer engagement tools — built to streamline operations and
-                                connect businesses with their audiences.
+                            <p className="text-body text-[var(--color-text-secondary)] leading-relaxed mb-5">
+                                Digitek Hub is a digital transformation partner helping African
+                                businesses use technology to increase revenue, automate
+                                operations, and scale faster. We specialize in custom software
+                                development, Microsoft Dynamics 365 CRM integration, AI &amp;
+                                business automation, cloud infrastructure setup, and digital
+                                marketing — built to streamline operations and connect
+                                businesses with their audiences.
                             </p>
-                            <p className="text-body text-white/70 leading-relaxed mb-8">
+                            <p className="text-body text-[var(--color-text-secondary)] leading-relaxed mb-8">
                                 More than just a service provider, Digitek Hub is your strategic
                                 partner for innovation and long-term success. Whether you&apos;re
                                 modernizing systems, launching new platforms, or building a
@@ -66,11 +67,11 @@ export default function AboutPage() {
                     </div>
 
                     <ScrollReveal>
-                        <div className="grid grid-cols-3 gap-6 max-w-2xl mx-auto text-center border-t border-white/10 pt-12">
+                        <div className="grid grid-cols-3 gap-6 max-w-2xl mx-auto text-center border-t border-[var(--color-border)] pt-12">
                             {NUMBERS.map((n) => (
                                 <div key={n.label}>
-                                    <p className="text-4xl md:text-5xl font-extrabold text-white mb-2">{n.value}</p>
-                                    <p className="text-body-sm text-white/50">{n.label}</p>
+                                    <p className="text-4xl md:text-5xl font-extrabold text-[var(--color-text-primary)] mb-2">{n.value}</p>
+                                    <p className="text-body-sm text-[var(--color-text-tertiary)]">{n.label}</p>
                                 </div>
                             ))}
                         </div>

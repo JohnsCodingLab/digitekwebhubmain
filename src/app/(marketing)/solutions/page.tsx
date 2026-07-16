@@ -22,11 +22,11 @@ export default function SolutionsPage() {
                     <ScrollReveal>
                         <div className="text-center">
                             <span className="text-eyebrow mb-3 block">What We Do</span>
-                            <h1 className="text-h1 text-white mb-4">Our Solutions</h1>
-                            <p className="text-body-lg text-white/60 max-w-2xl mx-auto">
-                                From software development to branding, our holistic approach ensures
-                                your technology and marketing strategies are fully aligned with your
-                                business goals.
+                            <h1 className="text-h1 text-[var(--color-text-primary)] mb-4">Our Solutions</h1>
+                            <p className="text-body-lg text-[var(--color-text-secondary)] max-w-2xl mx-auto">
+                                From custom software to AI automation, our holistic approach
+                                ensures your technology and marketing strategies are fully
+                                aligned with your business goals.
                             </p>
                         </div>
                     </ScrollReveal>

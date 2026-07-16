@@ -346,4 +346,19 @@
     .scrollbar-hide::-webkit-scrollbar {
         display: none;
     }
+
+    /* ── 3D helpers — used by ScrollReveal, Hero
+       push-back, TiltCard, and the tile-flip grid. ── */
+    .preserve-3d {
+        transform-style: preserve-3d;
+    }
+    .perspective-1000 {
+        perspective: 1000px;
+    }
+    .perspective-1200 {
+        perspective: 1200px;
+    }
+    .backface-hidden {
+        backface-visibility: hidden;
+    }
 }

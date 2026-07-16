@@ -36,9 +36,9 @@ export function Section({
     id,
     as: Tag = "section",
 }: SectionProps) {
-    return (
-        <Tag id={id} className={cn("w-full", variantClasses[variant], sizeClasses[size], className)}>
-            {children}
-        </Tag>
+    return React.createElement(
+        Tag,
+        { id, className: cn("w-full", variantClasses[variant], sizeClasses[size], className) },
+        children,
     );
 }

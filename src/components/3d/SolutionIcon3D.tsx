@@ -112,6 +112,26 @@ function ShapeModel({ iconType }: { iconType: string }) {
                     {material}
                 </mesh>
             );
+        case "ai":
+            // AI & Business Automation - a core sphere orbited by small
+            // "node" spheres, suggesting a neural / automation network
+            return (
+                <group>
+                    <mesh>
+                        <sphereGeometry args={[0.7, 32, 32]} />
+                        <meshStandardMaterial color={brandColor} roughness={0.25} metalness={0.6} />
+                    </mesh>
+                    {[0, 1, 2, 3, 4].map((n) => {
+                        const angle = (n / 5) * Math.PI * 2;
+                        return (
+                            <mesh key={n} position={[Math.cos(angle) * 1.5, Math.sin(angle) * 1.5, 0]}>
+                                <sphereGeometry args={[0.22, 16, 16]} />
+                                {material}
+                            </mesh>
+                        );
+                    })}
+                </group>
+            );
         default:
             return (
                 <mesh>

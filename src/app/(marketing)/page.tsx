@@ -1,8 +1,11 @@
 import Hero from "@/src/components/sections/Hero";
 import About from "@/src/components/sections/About";
 import SolutionsGrid from "@/src/components/sections/SolutionsGrid";
+import WhyChooseHome from "@/src/components/sections/WhyChooseHome";
+import ProcessSteps from "@/src/components/sections/ProcessSteps";
 import ProjectsShowcase from "@/src/components/sections/ProjectsShowcase";
-import WhyChooseUs from "@/src/components/sections/WhyChooseUs";
+import Industries from "@/src/components/sections/Industries";
+import Gallery from "@/src/components/sections/Gallery";
 import Testimonials from "@/src/components/sections/Testimonials";
 import Partners from "@/src/components/sections/Partners";
 import GetQuote from "@/src/components/sections/GetQuote";
@@ -14,8 +17,11 @@ export default function Home() {
             <Hero />
             <About />
             <SolutionsGrid limit={6} />
+            <WhyChooseHome />
+            <ProcessSteps />
             <ProjectsShowcase />
-            <WhyChooseUs />
+            <Industries />
+            <Gallery limit={8} />
             <Testimonials />
             <Partners />
             <GetQuote />

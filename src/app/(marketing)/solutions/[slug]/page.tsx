@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { FaArrowRight, FaCode, FaCloud, FaMicrosoft, FaPalette, FaBullhorn, FaHeadset } from "react-icons/fa6";
+import { FaArrowRight, FaCode, FaCloud, FaMicrosoft, FaPalette, FaBullhorn, FaHeadset, FaRobot } from "react-icons/fa6";
 import { Section } from "@/src/components/layout/Section";
 import { Container } from "@/src/components/layout/Container";
 import { ScrollReveal } from "@/src/components/common/ScrollReveal";
@@ -16,6 +16,7 @@ const ICONS = {
     palette: FaPalette,
     bullhorn: FaBullhorn,
     headset: FaHeadset,
+    ai: FaRobot,
 };
 
 export function generateStaticParams() {
@@ -53,8 +54,8 @@ export default async function SolutionDetailPage({ params }: SolutionPageProps) 
                 <Container size="md">
                     <ScrollReveal>
                         <Icon className="text-4xl text-[var(--color-brand)] mb-5" aria-hidden="true" />
-                        <h1 className="text-h1 text-white mb-5">{solution.title}</h1>
-                        <p className="text-body-lg text-white/60 max-w-2xl">{solution.intro}</p>
+                        <h1 className="text-h1 text-[var(--color-text-primary)] mb-5">{solution.title}</h1>
+                        <p className="text-body-lg text-[var(--color-text-secondary)] max-w-2xl">{solution.intro}</p>
                     </ScrollReveal>
                 </Container>
             </Section>
@@ -80,7 +81,7 @@ export default async function SolutionDetailPage({ params }: SolutionPageProps) 
             <Section variant="dark">
                 <Container>
                     <ScrollReveal>
-                        <h2 className="text-h3 text-white mb-8">Other Ways We Can Help</h2>
+                        <h2 className="text-h3 text-[var(--color-text-primary)] mb-8">Other Ways We Can Help</h2>
                     </ScrollReveal>
                 </Container>
                 <SolutionsGrid showHeading={false} />

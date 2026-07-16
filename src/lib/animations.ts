@@ -83,9 +83,37 @@ export const tiltIn: Variants = {
     },
 };
 
+// Physical-tile flip — the card starts rotated a full 90° around its
+// bottom edge (as if lying flat against the floor of the viewport)
+// and hinges upward into place, like a tile being flipped onto a
+// board. transformOrigin is set on the element via className
+// ("origin-bottom") since Framer Motion variants can't express it.
+export const tileFlipUp: Variants = {
+    hidden: {
+        opacity: 0,
+        y: 60,
+        rotateX: -90,
+        scale: 0.9,
+        transformPerspective: PERSPECTIVE,
+    },
+    visible: {
+        opacity: 1,
+        y: 0,
+        rotateX: 0,
+        scale: 1,
+        transformPerspective: PERSPECTIVE,
+        transition: { duration: 0.75, ease: EASE.enter },
+    },
+};
+
 export const staggerContainer: Variants = {
     hidden: {},
     visible: { transition: { staggerChildren: 0.1, delayChildren: 0.1 } },
+};
+
+export const staggerContainerTight: Variants = {
+    hidden: {},
+    visible: { transition: { staggerChildren: 0.08, delayChildren: 0.05 } },
 };
 
 export const cardReveal: Variants = tiltIn;

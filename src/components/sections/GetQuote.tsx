@@ -51,8 +51,8 @@ export default function GetQuote({ defaultService }: GetQuoteProps) {
                 <ScrollReveal>
                     <div className="text-center mb-10">
                         <span className="text-eyebrow mb-3 block">Get Started</span>
-                        <h2 className="text-h2 text-white mb-4">Get a Free Project Quote</h2>
-                        <p className="text-body text-white/60 max-w-xl mx-auto">
+                        <h2 className="text-h2 text-[var(--color-text-primary)] mb-4">Get a Free Project Quote</h2>
+                        <p className="text-body text-[var(--color-text-secondary)] max-w-xl mx-auto">
                             Share a few scope details and a solutions specialist will send a
                             tailored proposal — no cost, no obligation.
                         </p>
@@ -60,7 +60,13 @@ export default function GetQuote({ defaultService }: GetQuoteProps) {
                 </ScrollReveal>
 
                 <ScrollReveal>
-                    <div className="max-w-xl mx-auto p-8 rounded-[var(--radius-xl)] border border-white/10 bg-white/[0.03]">
+                    <div
+                        className="max-w-xl mx-auto p-8 rounded-[var(--radius-xl)] border"
+                        style={{
+                            borderColor: "var(--color-border)",
+                            background: "color-mix(in srgb, var(--color-text-primary) 3%, transparent)",
+                        }}
+                    >
                         {isSuccess ? (
                             <div className="flex flex-col items-center text-center gap-4 py-6">
                                 <motion.div
@@ -71,8 +77,8 @@ export default function GetQuote({ defaultService }: GetQuoteProps) {
                                 >
                                     <FaCheck size={22} />
                                 </motion.div>
-                                <h3 className="text-h4 text-white">{expect.heading}</h3>
-                                <p className="text-body-sm text-white/50 max-w-sm">{expect.body}</p>
+                                <h3 className="text-h4 text-[var(--color-text-primary)]">{expect.heading}</h3>
+                                <p className="text-body-sm text-[var(--color-text-tertiary)] max-w-sm">{expect.body}</p>
                             </div>
                         ) : (
                             <form onSubmit={handleSubmit} className="flex flex-col gap-3">
@@ -186,7 +192,7 @@ export default function GetQuote({ defaultService }: GetQuoteProps) {
                                         "Request My Free Quote"
                                     )}
                                 </button>
-                                <p className="text-caption text-white/30 text-center">
+                                <p className="text-caption text-[var(--color-text-tertiary)] text-center">
                                     No spam, no obligation. We reply within two business days.
                                 </p>
                             </form>

@@ -8,6 +8,7 @@ import {
     FaPalette,
     FaBullhorn,
     FaHeadset,
+    FaRobot,
 } from "react-icons/fa6";
 import { HiArrowRight } from "react-icons/hi2";
 import { Section } from "@/src/components/layout/Section";
@@ -23,6 +24,7 @@ const ICONS = {
     palette: FaPalette,
     bullhorn: FaBullhorn,
     headset: FaHeadset,
+    ai: FaRobot,
 };
 
 interface SolutionsGridProps {
@@ -46,13 +48,13 @@ export default function SolutionsGrid({
                                 <span className="text-eyebrow mb-2 block">
                                     Our Services
                                 </span>
-                                <h2 className="text-h2 text-[var(--color-text-dark)]">
+                                <h2 className="text-h2 text-(--color-text-dark)">
                                     How We Help Your Business Grow
                                 </h2>
                             </div>
                             <Link
                                 href="/solutions"
-                                className="group inline-flex items-center gap-2 text-[var(--color-brand)] font-semibold text-sm shrink-0"
+                                className="group inline-flex items-center gap-2 text-(--color-brand) font-semibold text-sm shrink-0"
                             >
                                 View All Solutions
                                 <HiArrowRight
@@ -64,36 +66,44 @@ export default function SolutionsGrid({
                     </ScrollReveal>
                 )}
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                {/* Physical-tile grid: each card hinges up from flat
+                    (rotateX -90, like it's lying against the floor of
+                    the viewport) into place as it enters view, staggered
+                    left-to-right/top-to-bottom by its index. */}
+                <div
+                    className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
+                    style={{ perspective: 1600 }}
+                >
                     {items.map((solution, i) => {
                         const Icon = ICONS[solution.icon as keyof typeof ICONS];
                         return (
                             <ScrollReveal
                                 key={solution.slug}
-                                mode="scrub"
-                                direction="up"
+                                direction="tile"
+                                delay={(i % 3) * 0.08}
+                                className="h-full"
                             >
                                 <TiltCard
                                     maxTilt={12}
-                                    className="h-full rounded-[var(--radius-xl)] shadow-lg hover:shadow-2xl transition-shadow duration-300"
+                                    className="h-full rounded-xl shadow-lg hover:shadow-2xl transition-shadow duration-300"
                                 >
                                     <Link
                                         href={`/solutions/${solution.slug}`}
-                                        className="flex flex-col h-full p-7 rounded-[var(--radius-xl)] border border-black/5 bg-white group"
+                                        className="flex flex-col h-full p-7 rounded-xl border border-black/5 bg-white group"
                                     >
-                                        <div className="w-14 h-14 rounded-2xl bg-[var(--color-bg-alt)] flex items-center justify-center mb-6 group-hover:scale-110 group-hover:-translate-y-2 transition-transform duration-300">
+                                        <div className="w-14 h-14 rounded-2xl bg-(--color-bg-subtle) flex items-center justify-center mb-6 group-hover:scale-110 group-hover:-translate-y-2 transition-transform duration-300">
                                             <Icon
-                                                className="text-2xl text-[var(--color-brand)]"
+                                                className="text-2xl text-(--color-brand)"
                                                 aria-hidden="true"
                                             />
                                         </div>
-                                        <h3 className="text-h4 text-[var(--color-text-dark)] mb-2.5">
+                                        <h3 className="text-h4 text-(--color-text-dark) mb-2.5">
                                             {solution.title}
                                         </h3>
-                                        <p className="text-body-sm text-[var(--color-text-dark-muted)] mb-6 flex-1">
+                                        <p className="text-body-sm text-(--color-text-dark-muted) mb-6 flex-1">
                                             {solution.summary}
                                         </p>
-                                        <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--color-brand)]">
+                                        <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-(--color-brand)">
                                             Read More
                                             <HiArrowRight
                                                 size={14}

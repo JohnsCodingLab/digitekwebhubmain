@@ -60,11 +60,11 @@ export default function Navbar() {
             style={
                 scrolled && !isOpen
                     ? {
-                          background: "rgba(0,0,0,0.55)",
+                          background: "color-mix(in srgb, var(--color-bg) 72%, transparent)",
                           backdropFilter: "blur(20px)",
                           WebkitBackdropFilter: "blur(20px)",
-                          borderBottom: "1px solid rgba(255,255,255,0.07)",
-                          boxShadow: "0 1px 0 rgba(163,0,5,0.15), 0 8px 32px rgba(0,0,0,0.4)",
+                          borderBottom: "1px solid var(--color-border)",
+                          boxShadow: "0 1px 0 rgba(163,0,5,0.15), 0 8px 32px rgba(0,0,0,0.12)",
                       }
                     : { background: "var(--color-bg)", borderBottom: "1px solid transparent" }
             }
@@ -86,8 +86,10 @@ export default function Navbar() {
                                 rel={link.external ? "noopener noreferrer" : undefined}
                                 className={[
                                     "relative px-3.5 py-1.5 text-sm font-medium rounded-[var(--radius-sm)]",
-                                    "transition-all duration-200 hover:bg-white/5",
-                                    active ? "text-white" : "text-white/55 hover:text-white",
+                                    "transition-all duration-200",
+                                    active
+                                        ? "text-[var(--color-text-primary)]"
+                                        : "text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-border)]",
                                 ].join(" ")}
                             >
                                 {link.label}
@@ -114,7 +116,7 @@ export default function Navbar() {
                     <ThemeToggle />
                     <button
                         onClick={toggleMenu}
-                        className="flex items-center text-white/80 hover:text-white p-1.5 rounded-[var(--radius-sm)] transition-colors hover:bg-white/8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand)]"
+                        className="flex items-center text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] p-1.5 rounded-[var(--radius-sm)] transition-colors hover:bg-[var(--color-border)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand)]"
                         aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
                         aria-expanded={isOpen}
                         aria-controls="mobile-menu"
@@ -134,7 +136,7 @@ export default function Navbar() {
                         initial="closed"
                         animate="open"
                         exit="closed"
-                        className="md:hidden bg-[var(--color-bg-elevated)] border-t border-white/8 overflow-hidden"
+                        className="md:hidden bg-[var(--color-bg-elevated)] border-t border-[var(--color-border)] overflow-hidden"
                     >
                         <div className="px-4 py-2 flex flex-col">
                             {NAV_LINKS.map((link) => {
@@ -150,8 +152,8 @@ export default function Navbar() {
                                             "flex items-center justify-between py-3.5 px-3 text-sm font-medium",
                                             "border-l-2 rounded-r-[var(--radius-sm)] transition-all duration-150",
                                             active
-                                                ? "text-white border-[var(--color-brand)] bg-[var(--color-brand-muted)]"
-                                                : "text-white/60 border-transparent hover:text-white hover:border-[var(--color-brand)] hover:bg-white/3",
+                                                ? "text-[var(--color-text-primary)] border-[var(--color-brand)] bg-[var(--color-brand-muted)]"
+                                                : "text-[var(--color-text-secondary)] border-transparent hover:text-[var(--color-text-primary)] hover:border-[var(--color-brand)] hover:bg-[var(--color-border)]",
                                         ].join(" ")}
                                     >
                                         {link.label}
