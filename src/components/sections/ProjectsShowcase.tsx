@@ -7,6 +7,7 @@ import { ScrollReveal } from "@/src/components/common/ScrollReveal";
 import { TiltCard } from "@/src/components/common/TiltCard";
 import { ProjectModal } from "@/src/components/sections/ProjectModal";
 import { PROJECTS, type Project } from "@/src/lib/constants";
+import Image from "next/image";
 
 export default function ProjectsShowcase() {
     const [selected, setSelected] = useState<Project | null>(null);
@@ -61,17 +62,46 @@ export default function ProjectsShowcase() {
                                     type="button"
                                     onClick={() => openProject(project)}
                                     className="relative w-full h-64 rounded-[var(--radius-xl)] overflow-hidden flex items-end p-6 text-left group"
-                                    style={{ backgroundColor: project.tint }}
+                                    style={
+                                        !project.imageKey
+                                            ? { backgroundColor: project.tint }
+                                            : undefined
+                                    }
                                     aria-haspopup="dialog"
                                 >
+                                    {/* Background image, when we have one */}
+                                    {project.imageKey && (
+                                        <Image
+                                            src={`/${project.imageKey}`}
+                                            alt={project.name}
+                                            fill
+                                            className="object-cover transition-transform duration-500 group-hover:scale-105"
+                                            sizes="(max-width: 640px) 100vw, 50vw"
+                                        />
+                                    )}
+
+                                    {/* Brand-tint color wash over the image, ~30% opacity */}
+                                    {project.imageKey && (
+                                        <div
+                                            className="absolute inset-0"
+                                            style={{
+                                                backgroundColor: project.tint,
+                                                opacity: 0.3,
+                                            }}
+                                            aria-hidden="true"
+                                        />
+                                    )}
+
+                                    {/* Bottom gradient for text legibility — always on, deepens on hover */}
                                     <div
-                                        className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                                        className="absolute inset-0 opacity-80 group-hover:opacity-100 transition-opacity duration-300"
                                         style={{
                                             background:
-                                                "linear-gradient(to top, rgba(0,0,0,0.55), transparent 60%)",
+                                                "linear-gradient(to top, rgba(0,0,0,0.75), transparent 65%)",
                                         }}
                                         aria-hidden="true"
                                     />
+
                                     <div className="relative z-10">
                                         <p className="text-caption text-white/60 uppercase tracking-widest mb-1">
                                             {project.category}

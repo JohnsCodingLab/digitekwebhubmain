@@ -69,7 +69,14 @@ export const NAV_LINKS: NavLink[] = [
 
 export type SolutionDetail = {
     title: string;
-    icon: "code" | "cloud" | "microsoft" | "palette" | "bullhorn" | "headset" | "ai";
+    icon:
+        | "code"
+        | "cloud"
+        | "microsoft"
+        | "palette"
+        | "bullhorn"
+        | "headset"
+        | "ai";
     slug: string;
     summary: string;
     intro: string;
@@ -437,11 +444,31 @@ export const WHY_CHOOSE_HOME: string[] = [
 export type ProcessStep = { step: string; title: string; body: string };
 
 export const PROCESS_STEPS: ProcessStep[] = [
-    { step: "1", title: "Discover", body: "We understand your business goals, challenges, and opportunities." },
-    { step: "2", title: "Plan", body: "We develop a clear digital strategy tailored to your objectives." },
-    { step: "3", title: "Build", body: "Our experts design, develop, and implement your solution." },
-    { step: "4", title: "Launch", body: "We deploy, test, train your team, and ensure everything works seamlessly." },
-    { step: "5", title: "Grow", body: "We continue optimizing and supporting your business as it scales." },
+    {
+        step: "1",
+        title: "Discover",
+        body: "We understand your business goals, challenges, and opportunities.",
+    },
+    {
+        step: "2",
+        title: "Plan",
+        body: "We develop a clear digital strategy tailored to your objectives.",
+    },
+    {
+        step: "3",
+        title: "Build",
+        body: "Our experts design, develop, and implement your solution.",
+    },
+    {
+        step: "4",
+        title: "Launch",
+        body: "We deploy, test, train your team, and ensure everything works seamlessly.",
+    },
+    {
+        step: "5",
+        title: "Grow",
+        body: "We continue optimizing and supporting your business as it scales.",
+    },
 ];
 
 // ─────────────────────────────────────────────
@@ -489,6 +516,7 @@ export const PROJECTS: Project[] = [
     {
         id: "iqhub-website",
         name: "IQ-Hub Website",
+        imageKey: "iqhub-web.png",
         category: "Web Design & Development",
         type: "website",
         tint: "#3B5B82",
@@ -500,33 +528,36 @@ export const PROJECTS: Project[] = [
     {
         id: "iqhub-branding",
         name: "IQ-Hub Branding",
+        imageKey: "IQBranding.jpeg",
         category: "Brand Identity",
         type: "branding",
         tint: "#3B5B82",
         summary:
             "Logo, color system, and brand guidelines built to give IQ-Hub a consistent look across web, print, and social.",
-        gallery: [],
+        gallery: ["IQBranding.jpeg", "iqhub-website.png", "iqhub-web.png"],
     },
     {
         id: "digitek-branding",
         name: "Digitek Branding",
+        imageKey: "DigitekBranding.png",
         category: "Brand Identity",
         type: "branding",
         tint: "#7a0004",
         summary:
             "Our own visual identity — the red-and-black system, type pairing, and iconography used across every Digitek Hub touchpoint.",
-        gallery: [],
+        gallery: ["DigitekBranding.png", "DigitekLogo.png"],
     },
     {
         id: "itopozi-website",
         name: "Itopozi Website",
+        imageKey: "ItopoziWebImg.png",
         category: "Web Design & Development",
         type: "website",
         tint: "#003657",
         span: "wide",
         summary:
             "A clear, engaging site for the Itopozi Pathway Programme, designed to make a complex offering easy to understand and act on.",
-        url: "https://itopozi.example.com",
+        url: "https://itopozi.com",
     },
 ];
 

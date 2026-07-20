@@ -16,15 +16,51 @@ export function ProjectModal({ project, isOpen, onClose }: ProjectModalProps) {
     if (!project) return null;
 
     return (
-        <Modal isOpen={isOpen} onClose={onClose} labelledBy="project-modal-title" maxWidth="760px">
+        <Modal
+            isOpen={isOpen}
+            onClose={onClose}
+            labelledBy="project-modal-title"
+            maxWidth="760px"
+        >
             <div className="p-1">
                 <div
                     className="relative w-full aspect-[16/9] rounded-t-[var(--radius-xl)] overflow-hidden flex items-end p-8"
-                    style={{ backgroundColor: project.tint }}
+                    style={
+                        !project.imageKey
+                            ? { backgroundColor: project.tint }
+                            : undefined
+                    }
                 >
-                    <div>
-                        <p className="text-caption text-white/60 uppercase tracking-widest mb-1">{project.category}</p>
-                        <h2 id="project-modal-title" className="text-h3 text-white font-semibold">
+                    {/* Background image, when we have one */}
+                    {project.imageKey && (
+                        <Image
+                            src={`/${project.imageKey}`}
+                            alt={project.name}
+                            fill
+                            className="object-cover"
+                            sizes="760px"
+                        />
+                    )}
+                    
+
+                    {/* Bottom gradient for text legibility */}
+                    <div
+                        className="absolute inset-0"
+                        style={{
+                            background:
+                                "linear-gradient(to top, rgba(0,0,0,0.75), transparent 60%)",
+                        }}
+                        aria-hidden="true"
+                    />
+
+                    <div className="relative z-10">
+                        <p className="text-caption text-white/60 uppercase tracking-widest mb-1">
+                            {project.category}
+                        </p>
+                        <h2
+                            id="project-modal-title"
+                            className="text-h3 text-white font-semibold"
+                        >
                             {project.name}
                         </h2>
                     </div>
@@ -38,9 +74,13 @@ export function ProjectModal({ project, isOpen, onClose }: ProjectModalProps) {
                     {project.type === "website" && (
                         <div className="flex flex-col gap-4">
                             <div className="rounded-[var(--radius-lg)] border border-[var(--color-border)] p-4 flex items-center gap-3 bg-[color-mix(in_srgb,var(--color-text-primary)_3%,transparent)]">
-                                <FaArrowUpRightFromSquare className="text-[var(--color-brand)] shrink-0" size={16} />
+                                <FaArrowUpRightFromSquare
+                                    className="text-[var(--color-brand)] shrink-0"
+                                    size={16}
+                                />
                                 <p className="text-body-sm text-[var(--color-text-secondary)]">
-                                    This is a live website project — visit it to see the full experience.
+                                    This is a live website project — visit it to
+                                    see the full experience.
                                 </p>
                             </div>
                             {project.url ? (
@@ -73,7 +113,13 @@ export function ProjectModal({ project, isOpen, onClose }: ProjectModalProps) {
                                             key={imageKey}
                                             className="relative aspect-square rounded-[var(--radius-md)] overflow-hidden border border-[var(--color-border)]"
                                         >
-                                            <Image src={`/${imageKey}.jpg`} alt={`${project.name} gallery image`} fill className="object-cover" sizes="200px" />
+                                            <Image
+                                                src={`/${imageKey}`}
+                                                alt={`${project.name} gallery image`}
+                                                fill
+                                                className="object-cover"
+                                                sizes="200px"
+                                            />
                                         </div>
                                     ))}
                                 </div>
@@ -86,9 +132,14 @@ export function ProjectModal({ project, isOpen, onClose }: ProjectModalProps) {
                                         <div
                                             key={i}
                                             className="aspect-square rounded-[var(--radius-md)] border border-[var(--color-border)] flex items-center justify-center"
-                                            style={{ backgroundColor: `${project.tint}22` }}
+                                            style={{
+                                                backgroundColor: `${project.tint}22`,
+                                            }}
                                         >
-                                            <FaImages className="text-[var(--color-text-tertiary)]" size={20} />
+                                            <FaImages
+                                                className="text-[var(--color-text-tertiary)]"
+                                                size={20}
+                                            />
                                         </div>
                                     ))}
                                 </div>
