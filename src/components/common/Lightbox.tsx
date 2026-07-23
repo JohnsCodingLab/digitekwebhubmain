@@ -8,8 +8,7 @@ import { IoClose, IoChevronBack, IoChevronForward } from "react-icons/io5";
 export interface LightboxItem {
     id: string;
     title: string;
-    imageKey?: string;
-    tint: string;
+    imageUrl: string;
 }
 
 interface LightboxProps {
@@ -19,7 +18,12 @@ interface LightboxProps {
     onNavigate: (index: number) => void;
 }
 
-export function Lightbox({ items, activeIndex, onClose, onNavigate }: LightboxProps) {
+export function Lightbox({
+    items,
+    activeIndex,
+    onClose,
+    onNavigate,
+}: LightboxProps) {
     const isOpen = activeIndex !== null;
     const item = isOpen ? items[activeIndex] : null;
 
@@ -52,7 +56,12 @@ export function Lightbox({ items, activeIndex, onClose, onNavigate }: LightboxPr
     return (
         <AnimatePresence>
             {isOpen && item && (
-                <div className="fixed inset-0 z-[110] flex items-center justify-center p-4 sm:p-8" role="dialog" aria-modal="true" aria-label={item.title}>
+                <div
+                    className="fixed inset-0 z-110 flex items-center justify-center p-4 sm:p-8"
+                    role="dialog"
+                    aria-modal="true"
+                    aria-label={item.title}
+                >
                     <motion.div
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
@@ -69,17 +78,14 @@ export function Lightbox({ items, activeIndex, onClose, onNavigate }: LightboxPr
                         style={{ transformPerspective: 1400 }}
                         className="relative z-10 w-full max-w-4xl"
                     >
-                        <div className="relative aspect-[16/10] rounded-[var(--radius-xl)] overflow-hidden shadow-[var(--shadow-xl)]">
-                            {item.imageKey ? (
-                                <Image src={`/${item.imageKey}.jpg`} alt={item.title} fill className="object-cover" sizes="(max-width: 900px) 100vw, 900px" />
-                            ) : (
-                                <div
-                                    className="w-full h-full flex items-end p-8"
-                                    style={{ backgroundColor: item.tint }}
-                                >
-                                    <p className="text-white text-h3 font-semibold">{item.title}</p>
-                                </div>
-                            )}
+                        <div className="relative aspect-16/10 rounded-xl overflow-hidden shadow-(--shadow-xl)">
+                            <Image
+                                src={item.imageUrl}
+                                alt={item.title}
+                                fill
+                                className="object-contain bg-black"
+                                sizes="(max-width: 900px) 100vw, 900px"
+                            />
                         </div>
 
                         <button
@@ -104,7 +110,9 @@ export function Lightbox({ items, activeIndex, onClose, onNavigate }: LightboxPr
                             <IoChevronForward size={22} />
                         </button>
 
-                        <p className="text-center text-white/80 text-body-sm mt-4">{item.title}</p>
+                        <p className="text-center text-white/80 text-body-sm mt-4">
+                            {item.title}
+                        </p>
                     </motion.div>
                 </div>
             )}

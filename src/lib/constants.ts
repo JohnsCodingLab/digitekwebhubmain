@@ -23,7 +23,7 @@ export const CONTACT_INFO = {
         display: "Chat on WhatsApp",
         href: "https://wa.me/message/UVP5FK3ABYYJA1",
     },
-    address: "21 Glovo Road, Ikoyi, Lagos, Nigeria",
+    address: "22 Glovo Road, Ikoyi, Lagos, Nigeria",
     mapEmbed:
         "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3964.747183021481!2d3.39361331477063!3d6.45310009531187!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x103b8b2b9b7b9b7b%3A0x123456789abcdef0!2s21%20Glovo%20Rd%2C%20Ikoyi%20106104%2C%20Lagos!5e0!3m2!1sen!2sng!4v1678912345678!5m2!1sen!2sng",
 } as const;
@@ -36,6 +36,10 @@ export const SOCIAL_LINKS = {
     linkedin: {
         href: "https://linkedin.com/company/digitekio/",
         label: "LinkedIn",
+    },
+    facebook: {
+        href: "https://www.facebook.com/profile.php?id=61579287958396",
+        label: "Facebook",
     },
     tiktok: { href: "https://www.tiktok.com/@digitek_io", label: "TikTok" },
 } as const;

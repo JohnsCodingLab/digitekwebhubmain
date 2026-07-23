@@ -197,26 +197,12 @@ export default function Hero() {
                             size="lg"
                             className="group gap-2"
                         >
-                            Get Free Consultation
-                            <HiArrowRight
-                                size={16}
-                                className="transition-transform group-hover:translate-x-1"
-                            />
-                        </Button>
-                        <Link
-                            href={SITE_CONFIG.bookingUrl}
-                            className="group inline-flex items-center gap-2 px-6 py-4 border font-medium text-sm rounded-md transition-all text-(--color-text-secondary) hover:text-(--color-text-primary)"
-                            style={{
-                                borderColor:
-                                    "color-mix(in srgb, var(--color-text-primary) 15%, transparent)",
-                            }}
-                        >
                             Book a Strategy Call
                             <HiArrowRight
                                 size={16}
                                 className="transition-transform group-hover:translate-x-1"
                             />
-                        </Link>
+                        </Button>
                     </motion.div>
                 </motion.div>
             </motion.div>

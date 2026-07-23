@@ -10,8 +10,13 @@ import Testimonials from "@/src/components/sections/Testimonials";
 import Partners from "@/src/components/sections/Partners";
 import GetQuote from "@/src/components/sections/GetQuote";
 import BookingCta from "@/src/components/sections/BookingCta";
+import { getGalleryItems } from "@/src/lib/cloudinary";
 
-export default function Home() {
+export const revalidate = 3600;
+
+export default async function Home() {
+    const galleryItems = await getGalleryItems();
+
     return (
         <div className="max-w-[2000px] mx-auto overflow-x-hidden">
             <Hero />
@@ -21,7 +26,7 @@ export default function Home() {
             <ProcessSteps />
             <ProjectsShowcase />
             <Industries />
-            <Gallery limit={8} />
+            <Gallery items={galleryItems.slice(0, 8)} />
             <Testimonials />
             <Partners />
             <GetQuote />
