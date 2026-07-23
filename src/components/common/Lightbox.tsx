@@ -83,6 +83,7 @@ export function Lightbox({
                                 src={item.imageUrl}
                                 alt={item.title}
                                 fill
+                                unoptimized
                                 className="object-contain bg-black"
                                 sizes="(max-width: 900px) 100vw, 900px"
                             />
