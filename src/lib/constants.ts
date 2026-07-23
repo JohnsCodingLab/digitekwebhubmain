@@ -19,9 +19,13 @@ export const CONTACT_INFO = {
         display: "hello@digitekhub.io",
         href: "mailto:hello@digitekhub.io",
     },
+    careersEmail: {
+        display: "career@digitekhub.io",
+        href: "mailto:career@digitekhub.io?subject=Speculative%20Application&body=Hi%20Digitek%20Hub%20team%2C%0A%0AI%27d%20like%20to%20be%20considered%20for%20future%20opportunities.%0A%0ARole(s)%20I%27m%20interested%20in%3A%20%0ALinkedIn%2Fportfolio%3A%20%0A%0APlease%20find%20my%20CV%20attached.%0A%0AThanks%2C%0A",
+    },
     whatsapp: {
         display: "Chat on WhatsApp",
-        href: "https://wa.me/message/UVP5FK3ABYYJA1",
+        href: "https://wa.link/tq04f5",
     },
     address: "22 Glovo Road, Ikoyi, Lagos, Nigeria",
     mapEmbed:
@@ -51,6 +55,7 @@ export const NAV_LINKS: NavLink[] = [
     { label: "Solutions", href: "/solutions" },
     { label: "Gallery", href: "/gallery" },
     { label: "Careers", href: "/careers" },
+    { label: "Contact", href: "/contact" },
     { label: "Blog", href: SITE_CONFIG.blogUrl, external: true },
     {
         label: "Digitek Network",
@@ -258,25 +263,25 @@ export const TEAM_MEMBERS = [
     {
         name: "Oluwayomi Kolawole",
         role: "Project Manager",
-        imageKey: "yomi",
+        imageKey: "yomi.jpg",
         linkedin: "https://www.linkedin.com/in/oluwayomi-kolawole0/",
     },
     {
         name: "Franklin Nkwocha",
         role: "Software Engineer",
-        imageKey: "franklin",
+        imageKey: "franklin.jpg",
         linkedin: "https://www.linkedin.com/in/franklin-n/",
     },
     {
         name: "Siddhartha Babu",
         role: "Data Analyst",
-        imageKey: "siddarth",
+        imageKey: "siddarth.jpeg",
         linkedin: "https://www.linkedin.com/in/siddhartha-babu/",
     },
     {
         name: "Favour Uyonwu",
         role: "UI/UX Designer",
-        imageKey: "favour",
+        imageKey: "favour.png",
         linkedin: "https://www.linkedin.com/in/favouruyonwu/",
     },
 ] as const;

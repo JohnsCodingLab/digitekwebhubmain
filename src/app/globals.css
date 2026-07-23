@@ -284,7 +284,11 @@
 
     .form-input {
         width: 100%;
-        background: color-mix(in srgb, var(--color-text-primary) 5%, transparent);
+        background: color-mix(
+            in srgb,
+            var(--color-text-primary) 5%,
+            transparent
+        );
         border: 1px solid var(--color-border);
         color: var(--color-text-primary);
     }
@@ -294,6 +298,11 @@
     .form-input:focus {
         outline: none;
         border-color: var(--color-brand);
+    }
+
+    .form-input option {
+        color: var(--color-text-dark);
+        background: var(--color-bg-light);
     }
 
     .brand-line {

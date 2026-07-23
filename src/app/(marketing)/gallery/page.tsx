@@ -35,7 +35,7 @@ export default async function GalleryPage() {
                             </h1>
                             <p className="text-body-lg text-(--color-text-secondary] max-w-2xl mx-auto">
                                 Our team, our workspace, and the events and
-                                milestones along the way — a behind-the-scenes
+                                milestones along the way a behind-the-scenes
                                 look at the people building your solutions.
                             </p>
                         </div>

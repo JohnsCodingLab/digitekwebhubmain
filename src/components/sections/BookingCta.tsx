@@ -15,16 +15,17 @@ export default function BookingCta() {
                             Ready to Transform Your Business?
                         </h2>
                         <p className="text-body text-white/75 max-w-xl">
-                            Technology should help your business grow — not slow it down.
-                            Whether you need custom software, AI automation, Microsoft
-                            Dynamics 365, cloud solutions, or digital marketing, our team is
-                            ready to help you achieve measurable results.
+                            Technology should help your business grow not slow
+                            it down. Whether you need custom software, AI
+                            automation, Microsoft Dynamics 365, cloud solutions,
+                            or digital marketing, our team is ready to help you
+                            achieve measurable results.
                         </p>
                         <Link
                             href={SITE_CONFIG.bookingUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="btn-sweep bg-white text-black px-7 py-3.5 rounded-[var(--radius-md)] text-sm font-semibold inline-flex items-center gap-2.5 mt-2"
+                            className="btn-sweep hover:text-white bg-white text-black px-7 py-3.5 rounded-[var(--radius-md)] text-sm font-semibold inline-flex items-center gap-2.5 mt-2"
                         >
                             <FaPhone size={14} />
                             Book Your Free Strategy Session Today

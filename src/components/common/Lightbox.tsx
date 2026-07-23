@@ -111,9 +111,9 @@ export function Lightbox({
                             <IoChevronForward size={22} />
                         </button>
 
-                        <p className="text-center text-white/80 text-body-sm mt-4">
+                        {/* <p className="text-center text-white/80 text-body-sm mt-4">
                             {item.title}
-                        </p>
+                        </p> */}
                     </motion.div>
                 </div>
             )}

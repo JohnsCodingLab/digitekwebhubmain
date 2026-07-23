@@ -88,9 +88,9 @@ export default function Gallery({
                                         sizes="(max-width: 768px) 50vw, 25vw"
                                     />
                                     <div className="absolute inset-0 bg-linear-to-t from-black/60 via-black/0 to-black/0 flex items-end p-4">
-                                        <p className="text-white text-body-sm font-semibold">
+                                        {/* <p className="text-white text-body-sm font-semibold">
                                             {item.title}
-                                        </p>
+                                        </p> */}
                                     </div>
                                 </button>
                             </TiltCard>

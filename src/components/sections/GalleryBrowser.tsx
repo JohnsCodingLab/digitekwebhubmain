@@ -38,13 +38,16 @@ export default function GalleryBrowser({ items }: GalleryBrowserProps) {
     return (
         <Section variant="light-alt">
             <Container>
-                <ScrollReveal>
+                <ScrollReveal className="relative z-10">
                     <div className="flex flex-wrap items-center justify-center gap-2 mb-12">
                         {tabs.map((tab) => (
                             <button
                                 key={tab}
                                 type="button"
-                                onClick={() => setFilter(tab)}
+                                onClick={() => {
+                                    console.log("FILTER CLICKED:", tab);
+                                    setFilter(tab);
+                                }}
                                 className={[
                                     "px-5 py-2 rounded-full text-sm font-medium border transition-colors",
                                     filter === tab
@@ -64,7 +67,7 @@ export default function GalleryBrowser({ items }: GalleryBrowserProps) {
                     </p>
                 ) : (
                     <div
-                        className="grid grid-cols-2 lg:grid-cols-4 gap-4 auto-rows-[180px] sm:auto-rows-[220px]"
+                        className="grid grid-cols-2 lg:grid-cols-4 gap-4 auto-rows-[180px] sm:auto-rows-[220px] relative z-0"
                         style={{ perspective: 1600 }}
                     >
                         {filtered.map((item, i) => (
@@ -98,9 +101,9 @@ export default function GalleryBrowser({ items }: GalleryBrowserProps) {
                                         />
                                         <div className="absolute inset-0 bg-linear-to-t from-black/65 via-black/0 to-black/0 flex items-end p-4">
                                             <div>
-                                                <p className="text-white text-body-sm font-semibold">
+                                                {/* <p className="text-white text-body-sm font-semibold">
                                                     {item.title}
-                                                </p>
+                                                </p> */}
                                                 <p className="text-white/60 text-caption">
                                                     {item.category}
                                                 </p>
