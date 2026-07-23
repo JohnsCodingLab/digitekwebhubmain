@@ -92,6 +92,7 @@ export default function GalleryBrowser({ items }: GalleryBrowserProps) {
                                             src={item.imageUrl}
                                             alt={item.title}
                                             fill
+                                            unoptimized
                                             className="object-cover"
                                             sizes="(max-width: 768px) 50vw, 25vw"
                                         />

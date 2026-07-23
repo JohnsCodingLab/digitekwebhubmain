@@ -83,6 +83,7 @@ export default function Gallery({
                                         src={item.imageUrl}
                                         alt={item.title}
                                         fill
+                                        unoptimized
                                         className="object-cover"
                                         sizes="(max-width: 768px) 50vw, 25vw"
                                     />
