@@ -14,6 +14,7 @@ import { HiArrowRight } from "react-icons/hi2";
 import { SITE_CONFIG } from "@/src/lib/constants";
 import { Button } from "@/src/components/common/Button";
 import { staggerContainer, fadeInUp } from "@/src/lib/animations";
+import { DisintegrateText } from "../common/DisintegrateText";
 
 // The images that will cycle in the background watermark
 const WATERMARK_IMAGES = [
@@ -170,10 +171,15 @@ export default function Hero() {
                         variants={fadeInUp}
                         className="text-h1 text-(--color-text-primary) mb-5"
                     >
-                        Transform Your Business with Technology That{" "}
-                        <span className="text-gradient-brand">
-                            Delivers Results and Revenue
-                        </span>
+                        <DisintegrateText
+                            text="Transform Your Business with Technology That "
+                            className="text-(--color-text-primary)"
+                        />
+                        {/* Transform Your Business with Technology That{" "} */}
+                        <DisintegrateText
+                            text="Delivers Results and Revenue"
+                            className="text-(--color-brand)"
+                        />
                     </motion.h1>
 
                     <motion.p
